@@ -6,7 +6,7 @@ Two Christmas party games for the office, played on one big screen with everyone
 
 ## The games
 
-- **Cookie Rush** (`cookie/`): up to 60 phones in 3 teams (Gingerbread, Sugarplum, Peppermint). Each player gets a cookie shape. When the oven pops out your shape, tap fast: 3 points within 0.8 seconds, 2 within 1.5 seconds, 1 after that. A wrong tap or a tap on a burnt cookie costs your team half a point. Two ways to play, picked in the lobby: **15 points, 3 rounds** or **50 points, 1 round**. A cookie stays out for 2 seconds, and a new one comes about every 3.5 seconds.
+- **Cookie Rush** (`cookie/`): up to 60 phones in 3 teams (Gingerbread, Sugarplum, Peppermint). Each player gets a cookie shape. When the oven pops out your shape, tap fast: 3 points within 0.8 seconds, 2 within 1.5 seconds, 1 after that. A wrong tap or a tap on a burnt cookie costs your team half a point. Every game has at least one burnt cookie, in a random round at a random moment (and sometimes more). Two ways to play, picked in the lobby: **15 points, 3 rounds** or **50 points, 1 round**. A cookie stays out for 2 seconds, and a new one comes about every 3.5 seconds.
 - **Reindeer Race** (`reindeer/`): up to 60 phones in 4 teams (Dasher, Comet, Blitzen, Cupid). Tap your phone as fast as you can to push your team's reindeer to the finish.
 
 ## Rounds and the combined result
