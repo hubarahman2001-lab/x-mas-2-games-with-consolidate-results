@@ -35,7 +35,10 @@ body { position: relative; }
 .aurora { position: fixed; inset: -10% -10% 30% -10%; z-index: 0; pointer-events: none; opacity: .55; filter: blur(40px); background: radial-gradient(40% 30% at 25% 30%, #2bd6a066, transparent 70%), radial-gradient(35% 25% at 70% 20%, #7a5cff55, transparent 70%), radial-gradient(30% 22% at 50% 45%, #ff7ab944, transparent 70%); animation: aur 18s ease-in-out infinite alternate; }
 @keyframes aur { to { transform: translate(4%, 3%) scale(1.08); opacity: .4; } }
 .bb .pill { fill: #0b2a24dd; stroke: #f2c14e; stroke-width: 2; }
-@media (prefers-reduced-motion: reduce) { .aurora, .title h1 .jj-mark b { animation: none; } }
+.orn { pointer-events: none; }
+.orn .sw { transform-box: fill-box; transform-origin: 50% 0; animation: swing 2.8s var(--d) infinite alternate ease-in-out; }
+.orn .tw { animation: tw 1.4s var(--d) infinite alternate ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .aurora, .title h1 .jj-mark b, .orn .sw, .orn .tw { animation: none; } }
 .tree { display: block; width: min(100%, 560px); margin: 18px auto 0; overflow: visible; }
 .tree .lt { animation: tw 1.6s infinite alternate ease-in-out; } @keyframes tw { from { opacity: .3; } to { opacity: 1; } }
 .tree .halo { animation: tw 2s infinite alternate; }
@@ -142,6 +145,21 @@ footer { text-align: center; font-size: 12px; opacity: .55; margin-top: 30px; } 
   const song = new Audio('shared/music/amber-lantern.mp3'); song.loop = true; song.volume = .7; // Amber Lantern, made by Huba in Gemini (home screen only)
   document.getElementById('mute').addEventListener('click', () => { song.muted = KIT.SFX.mute; });
   const go = () => { KIT.SFX.unlock(); song.play().catch(() => {}); }; addEventListener('pointerdown', go, { once: true }); addEventListener('keydown', go, { once: true });
+  // decorative ornaments on the tree (they don't do anything): [x, y of the hook, kind, colour, size]
+  const O = [[300, 150, 'b', '#ff4d6a', 10], [270, 196, 'b', '#4fb3ff', 12], [332, 192, 'b', '#ffd34d', 12], [244, 250, 'b', '#b45cc7', 13], [300, 236, 'c'], [358, 252, 's', '#ffd34d', 11],
+    [300, 310, 'k'], [148, 420, 'b', '#ff4d6a', 14], [452, 420, 'b', '#ffd34d', 14], [300, 432, 's', '#ffd34d', 10],
+    [200, 462, 'b', '#4fb3ff', 16], [400, 462, 'b', '#ff4d6a', 16], [300, 478, 'b', '#ffd34d', 14], [140, 530, 'b', '#b45cc7', 14], [250, 520, 'c'], [352, 522, 'b', '#e8eef4', 13],
+    [462, 532, 'b', '#ff8a3d', 14], [206, 546, 's', '#ffd34d', 11], [398, 546, 'k'], [300, 552, 'b', '#ff4d6a', 12]];
+  const orn = ([x, y, k, c, r], i) => {
+    const d = (-i * .37).toFixed(2), hang = `<line y2="8" stroke="#f2c14e" stroke-width="1.6"/>`;
+    const body = k === 'b' ? `${hang}<rect x="${-r * .32}" y="7" width="${r * .64}" height="${r * .4}" rx="1.5" fill="#f2c14e"/><circle cy="${r + 9}" r="${r}" fill="${c}"/><circle cy="${r + 9}" r="${r}" fill="url(#shine)"/><path d="M${-r * .9} ${r * 1.15 + 9}q${r * .9} ${r * .35} ${r * 1.8} 0" stroke="#ffffff99" stroke-width="2" fill="none"/>`
+      : k === 'c' ? `${hang}<g transform="translate(-5 8)"><path d="M0 30V7a6 6 0 0 1 12 0v3" stroke="#fff" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M0 30V7a6 6 0 0 1 12 0v3" stroke="#e2384f" stroke-width="5.5" stroke-dasharray="4 5" fill="none"/></g>`
+      : k === 's' ? `${hang}<path class="tw" transform="translate(0 ${r + 8}) scale(${r / 10})" d="m0-10 2.9 6 6.6.9-4.8 4.6 1.2 6.5L0 4.9-5.9 8l1.2-6.5-4.8-4.6 6.6-.9z" fill="${c}" stroke="#b8860b" stroke-width="1"/>`
+      : `${hang}<path d="M-11 25c0-4 2-5 2-10a9 9 0 0 1 18 0c0 5 2 6 2 10z" transform="translate(0 1)" fill="#ffd34d" stroke="#b8860b" stroke-width="1.2"/><circle cy="27" r="3" fill="#b8860b"/><path d="M-4 14q4-5 8 0" stroke="#fff8" stroke-width="2" fill="none"/>`;
+    return `<g transform="translate(${x} ${y})"><g class="sw" style="--d:${d}s">${body}</g></g>`;
+  };
+  const first = document.querySelector('.tree .bb'), deco = document.createElementNS('http://www.w3.org/2000/svg', 'g'); deco.setAttribute('class', 'orn'); deco.setAttribute('aria-hidden', 'true');
+  deco.innerHTML = O.map(orn).join(''); first.parentNode.insertBefore(deco, first);
   document.querySelectorAll('.bb').forEach(a => { const t = a.querySelector('text'); if (!t) return; const bb = t.getBBox(), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('class', 'pill'); r.setAttribute('x', bb.x - 9); r.setAttribute('y', bb.y - 3); r.setAttribute('width', bb.width + 18); r.setAttribute('height', bb.height + 6); r.setAttribute('rx', (bb.height + 6) / 2); t.parentNode.insertBefore(r, t); t.style.stroke = 'none'; });
   const $ = id => document.getElementById(id), cols = ['#ff4d6a', '#ffd34d', '#3fd17a', '#4fb3ff', '#ff8fd8'];
   $('lights').innerHTML = '<path d="' + Array.from({ length: 33 }, (_, i) => `${i ? 'L' : 'M'}${i * 50} ${6 + (i % 2) * 22}`).join('') + '" stroke="#0b1f18" stroke-width="3" fill="none"/>' + Array.from({ length: 32 }, (_, i) => `<circle cx="${i * 50 + 25}" cy="34" r="7" fill="${cols[i % 5]}" style="filter:drop-shadow(0 0 7px ${cols[i % 5]})"/>`).join('');
