@@ -122,7 +122,14 @@ h1 small { display: block; font-size: .3em; color: var(--pink); text-shadow: non
 .tbl td:first-child, .tbl th:first-child { text-align: left; }
 .tbl .won { font-weight: 700; color: #c8742f; }
 .tbl .tot { font-weight: 700; }
-.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.tdot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+/* the two ways to play, picked in the lobby */
+.modes { display: flex; gap: 10px; }
+.mode { flex: 1; font: inherit; cursor: pointer; display: grid; line-height: 1.15; padding: 7px 10px; border-radius: 16px; border: 3px solid #fff1dc44; background: #3b2418aa; color: var(--cream); transition: transform .14s var(--ease), background .2s, color .2s; }
+.mode b { font-size: clamp(1rem, 1.45vw, 1.45rem); font-weight: 600; }
+.mode span { font-size: clamp(.8rem, .95vw, 1rem); opacity: .85; }
+.mode.on { background: var(--cream); color: var(--choc); border-color: #e9b56c; box-shadow: 0 4px 0 #a8692c; }
+.mode:active { transform: translateY(2px); }
 </style>
 <style id="bigscreen">
 /* Bigger text so it reads from the back of the room */
@@ -162,7 +169,7 @@ h1 small { display: block; font-size: .3em; color: var(--pink); text-shadow: non
     <div class="plate"><div id="qr" class="qr"></div></div><div id="code" class="code"></div>
     <p class="small">Scan, or open<a id="link" style="display:block;white-space:nowrap;font-size:clamp(8px,.66vw,13px);margin-top:2px"></a></p><p id="net" class="small">Getting a room ready...</p></div>
   <div class="side r"><div id="tr" class="side"></div>
-    <div class="go"><button id="start" class="btn" disabled>Start baking</button><p>Everyone gets one cookie shape. When the oven pops out <b>your</b> shape, tap your phone fast. Faster taps score more. Wrong shape or burnt cookie? Points lost. First team to 15 wins!</p></div></div>
+    <div class="go"><div class="modes"><button class="mode on" data-m="a"><b>15 points</b><span>3 rounds</span></button><button class="mode" data-m="b"><b>50 points</b><span>1 round</span></button></div><button id="start" class="btn" disabled>Start baking</button><p>Everyone gets one cookie shape. When the oven pops out <b>your</b> shape, tap your phone fast. Faster taps score more. Wrong shape or burnt cookie? Points lost. Play 3 rounds to 15 points, or 1 round to 50!</p></div></div>
 </section>
 <section id="play" class="screen">
   <h1>Cookie Rush <span id="roundTxt"></span></h1>
